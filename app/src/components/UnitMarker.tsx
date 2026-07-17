@@ -60,7 +60,7 @@ export function UnitFill({
   const h = depthIn;
   const stroke = selected ? '#ffffff' : '#222222';
   const strokeWidth = selected ? 0.12 : 0.05;
-  const fillOpacity = 0.55;
+  const fillOpacity = 1;
 
   let minorShape: React.ReactNode = null;
   switch (unit.colorScheme) {
