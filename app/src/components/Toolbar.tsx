@@ -6,10 +6,11 @@ interface Props {
   onImport: (board: BoardState) => void;
   breadcrumb: string;
   onBack: () => void;
+  onEnterMap: () => void;
   readOnly?: boolean;
 }
 
-export default function Toolbar({ board, onImport, breadcrumb, onBack, readOnly = false }: Props) {
+export default function Toolbar({ board, onImport, breadcrumb, onBack, onEnterMap, readOnly = false }: Props) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   function handleExport() {
@@ -52,6 +53,7 @@ export default function Toolbar({ board, onImport, breadcrumb, onBack, readOnly 
       <button onClick={onBack}>← Battles</button>
       <span className="toolbar-breadcrumb">{breadcrumb}</span>
       {readOnly && <span className="toolbar-readonly-badge">Read-only</span>}
+      <button onClick={onEnterMap}>🗺 Map Mode</button>
       <button onClick={handleExport}>Export JSON</button>
       <button onClick={handleCopy}>Copy JSON</button>
       {!readOnly && (

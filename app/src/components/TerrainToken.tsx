@@ -1,6 +1,7 @@
-import { useMemo, useRef } from 'react';
+import { useRef } from 'react';
 import type { Terrain } from '../types';
-import { forestClumps, normalizeAngle, screenToBoardPoint, shadeHex } from '../units';
+import { normalizeAngle, screenToBoardPoint } from '../units';
+import TerrainShape from './TerrainShape';
 
 interface Props {
   terrain: Terrain;
@@ -72,55 +73,6 @@ export default function TerrainToken({ terrain, selected, onSelect, onMove, onRo
   }
 
   const handleSize = Math.max(0.25, Math.min(terrain.widthIn, terrain.depthIn || terrain.widthIn) * 0.12);
-  const rx = terrain.widthIn / 2;
-  const ry = (terrain.depthIn || terrain.widthIn) / 2;
-  const clumps = useMemo(() => forestClumps(terrain.id), [terrain.id]);
-
-  const shapeEl =
-    terrain.shape === 'circle' ? (
-      <circle
-        cx={0}
-        cy={0}
-        r={terrain.widthIn / 2}
-        fill={terrain.color}
-        stroke={selected ? '#ffffff' : '#000000'}
-        strokeWidth={selected ? 0.15 : 0.08}
-      />
-    ) : terrain.shape === 'forest' ? (
-      <g>
-        <ellipse
-          cx={0}
-          cy={0}
-          rx={rx}
-          ry={ry}
-          fill={shadeHex(terrain.color, -0.2)}
-          stroke={selected ? '#ffffff' : '#000000'}
-          strokeWidth={selected ? 0.15 : 0.08}
-        />
-        {clumps.map((c, i) => (
-          <circle
-            key={i}
-            cx={c.dx * rx}
-            cy={c.dy * ry}
-            r={c.r * Math.min(rx, ry)}
-            fill={shadeHex(terrain.color, c.shade * 0.35)}
-            stroke="#1a2410"
-            strokeOpacity={0.4}
-            strokeWidth={0.03}
-          />
-        ))}
-      </g>
-    ) : (
-      <rect
-        x={-terrain.widthIn / 2}
-        y={-terrain.depthIn / 2}
-        width={terrain.widthIn}
-        height={terrain.depthIn}
-        fill={terrain.color}
-        stroke={selected ? '#ffffff' : '#000000'}
-        strokeWidth={selected ? 0.15 : 0.08}
-      />
-    );
 
   return (
     <g
@@ -130,19 +82,7 @@ export default function TerrainToken({ terrain, selected, onSelect, onMove, onRo
       onPointerUp={handlePointerUp}
       style={{ cursor: locked ? 'default' : 'grab' }}
     >
-      {shapeEl}
-      <text
-        x={0}
-        y={0}
-        transform={`rotate(${-terrain.rotation})`}
-        textAnchor="middle"
-        dominantBaseline="middle"
-        fontSize={Math.min(terrain.widthIn, terrain.depthIn || terrain.widthIn) * 0.25}
-        fill="#fff"
-        style={{ pointerEvents: 'none', userSelect: 'none' }}
-      >
-        {terrain.name}
-      </text>
+      <TerrainShape terrain={terrain} selected={selected} />
 
       {selected && !locked && terrain.shape !== 'circle' && (
         <>

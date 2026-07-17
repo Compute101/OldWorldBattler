@@ -456,6 +456,22 @@
   text-transform: capitalize;
 }
 
+.map-preview-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  background: #111;
+}
+
+.map-export-svg {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #2e303a;
+}
+
 .checkbox-label input {
   width: auto;
   margin: 0;
