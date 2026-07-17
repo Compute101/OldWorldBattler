@@ -5,6 +5,7 @@ import Toolbar from './components/Toolbar';
 import CampaignSelect from './components/CampaignSelect';
 import BattleSelect from './components/BattleSelect';
 import ReplayView from './components/ReplayView';
+import MapView from './components/MapView';
 import {
   FACTION_COLORS,
   angleDiff,
@@ -52,7 +53,7 @@ function loadCampaigns(): Campaign[] {
   return [];
 }
 
-type View = 'campaigns' | 'battles' | 'board' | 'replay';
+type View = 'campaigns' | 'battles' | 'board' | 'replay' | 'map';
 
 function App() {
   const [campaigns, setCampaigns] = useState<Campaign[]>(loadCampaigns);
@@ -341,6 +342,15 @@ function App() {
     setView('board');
   }
 
+  function handleEnterMap() {
+    setSelection(null);
+    setView('map');
+  }
+
+  function handleExitMap() {
+    setView('board');
+  }
+
   if (view === 'campaigns' || !activeCampaign) {
     return (
       <CampaignSelect
@@ -375,6 +385,17 @@ function App() {
         board={activeBattle.board}
         breadcrumb={`${activeCampaign.name} / ${activeBattle.name}`}
         onExit={handleExitReplay}
+      />
+    );
+  }
+
+  if (view === 'map') {
+    return (
+      <MapView
+        board={activeBattle.board}
+        campaignName={activeCampaign.name}
+        battleName={activeBattle.name}
+        onExit={handleExitMap}
       />
     );
   }
@@ -419,6 +440,7 @@ function App() {
           onImport={handleImport}
           breadcrumb={`${activeCampaign.name} / ${activeBattle.name}`}
           onBack={handleBackToBattles}
+          onEnterMap={handleEnterMap}
           readOnly={activeCampaign.readOnly}
         />
         <div className="view-controls">

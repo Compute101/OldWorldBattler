@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import type { BoardState, Mode, Selection, Unit } from '../types';
 import UnitToken from './UnitToken';
 import TerrainToken from './TerrainToken';
+import { buildDeploymentZones, buildGridLines } from './BoardVisuals';
 import { remainingMoveIn, screenToBoardPoint } from '../units';
 
 interface View {
@@ -180,71 +181,8 @@ export default function Board({
     panState.current = null;
   }
 
-  const gridLines = [];
-  for (let x = 0; x <= widthIn; x++) {
-    gridLines.push(
-      <line
-        key={`v${x}`}
-        x1={x}
-        y1={0}
-        x2={x}
-        y2={heightIn}
-        stroke="#ffffff"
-        strokeOpacity={x % 12 === 0 ? 0.35 : 0.12}
-        strokeWidth={x % 12 === 0 ? 0.06 : 0.02}
-      />
-    );
-  }
-  for (let y = 0; y <= heightIn; y++) {
-    gridLines.push(
-      <line
-        key={`h${y}`}
-        x1={0}
-        y1={y}
-        x2={widthIn}
-        y2={y}
-        stroke="#ffffff"
-        strokeOpacity={y % 12 === 0 ? 0.35 : 0.12}
-        strokeWidth={y % 12 === 0 ? 0.06 : 0.02}
-      />
-    );
-  }
-
-  const zones = [];
-  if (deploymentZones.enabled) {
-    const d = deploymentZones.depthIn;
-    for (const edge of deploymentZones.edges) {
-      const isPlayerOne = edge === 'north' || edge === 'west';
-      const fill = isPlayerOne ? '#2980b9' : '#c0392b';
-      let rect;
-      switch (edge) {
-        case 'north':
-          rect = { x: 0, y: 0, w: widthIn, h: d };
-          break;
-        case 'south':
-          rect = { x: 0, y: heightIn - d, w: widthIn, h: d };
-          break;
-        case 'west':
-          rect = { x: 0, y: 0, w: d, h: heightIn };
-          break;
-        case 'east':
-          rect = { x: widthIn - d, y: 0, w: d, h: heightIn };
-          break;
-      }
-      zones.push(
-        <rect
-          key={edge}
-          x={rect.x}
-          y={rect.y}
-          width={rect.w}
-          height={rect.h}
-          fill={fill}
-          fillOpacity={0.15}
-          pointerEvents="none"
-        />
-      );
-    }
-  }
+  const gridLines = buildGridLines(widthIn, heightIn);
+  const zones = buildDeploymentZones(deploymentZones, widthIn, heightIn);
 
   const measureLength = measure
     ? Math.hypot(measure.x2 - measure.x1, measure.y2 - measure.y1)
