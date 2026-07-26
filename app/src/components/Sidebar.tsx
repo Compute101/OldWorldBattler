@@ -555,6 +555,7 @@ export default function Sidebar({
               <option value="rect">Rectangle</option>
               <option value="circle">Circle</option>
               <option value="forest">Forest (trees)</option>
+              <option value="pillars">Stone Pillars</option>
             </select>
           </label>
           <label>
@@ -572,7 +573,7 @@ export default function Sidebar({
           </label>
           <div className="row">
             <label>
-              {selectedTerrain.shape === 'circle' ? 'Diameter (in)' : 'Width (in)'}
+              {selectedTerrain.shape === 'circle' || selectedTerrain.shape === 'pillars' ? 'Diameter (in)' : 'Width (in)'}
               <NumberField
                 value={selectedTerrain.widthIn}
                 step={0.5}
@@ -580,7 +581,7 @@ export default function Sidebar({
                 onChange={(n) => onUpdateTerrain(selectedTerrain.id, { widthIn: n })}
               />
             </label>
-            {selectedTerrain.shape !== 'circle' && (
+            {selectedTerrain.shape !== 'circle' && selectedTerrain.shape !== 'pillars' && (
               <label>
                 Depth (in)
                 <NumberField

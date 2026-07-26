@@ -93,7 +93,7 @@ export interface Unit {
   notes: string;
 }
 
-export type TerrainShape = 'rect' | 'circle' | 'forest';
+export type TerrainShape = 'rect' | 'circle' | 'forest' | 'pillars';
 
 export interface Terrain {
   id: string;
