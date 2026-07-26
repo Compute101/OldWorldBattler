@@ -97,7 +97,11 @@ export default function MapView({ board, campaignName, battleName, onExit }: Pro
     const key = `${t.name}|${t.color}`;
     if (seenTerrain.has(key)) continue;
     seenTerrain.add(key);
-    terrainItems.push({ label: t.name, color: t.color, shape: t.shape === 'circle' ? 'circle' : 'rect' });
+    terrainItems.push({
+      label: t.name,
+      color: t.color,
+      shape: t.shape === 'circle' || t.shape === 'dwarfMine' ? 'circle' : 'rect',
+    });
   }
 
   const zoneItems: LegendItem[] = [];

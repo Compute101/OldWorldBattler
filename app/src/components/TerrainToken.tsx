@@ -72,7 +72,8 @@ export default function TerrainToken({ terrain, selected, onSelect, onMove, onRo
     (e.target as Element).releasePointerCapture(e.pointerId);
   }
 
-  const handleSize = Math.max(0.25, Math.min(terrain.widthIn, terrain.depthIn || terrain.widthIn) * 0.12);
+  const effectiveDepthIn = terrain.shape === 'dwarfMine' ? terrain.widthIn : terrain.depthIn || terrain.widthIn;
+  const handleSize = Math.max(0.25, Math.min(terrain.widthIn, effectiveDepthIn) * 0.12);
 
   return (
     <g
@@ -88,16 +89,16 @@ export default function TerrainToken({ terrain, selected, onSelect, onMove, onRo
         <>
           <line
             x1={0}
-            y1={-terrain.depthIn / 2}
+            y1={-effectiveDepthIn / 2}
             x2={0}
-            y2={-terrain.depthIn / 2 - 0.9}
+            y2={-effectiveDepthIn / 2 - 0.9}
             stroke="#22d3ee"
             strokeWidth={0.04}
             pointerEvents="none"
           />
           <circle
             cx={0}
-            cy={-terrain.depthIn / 2 - 0.9}
+            cy={-effectiveDepthIn / 2 - 0.9}
             r={handleSize}
             fill="#22d3ee"
             stroke="#000"

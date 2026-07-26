@@ -48,6 +48,13 @@ export const FACTION_COLORS: { name: string; hex: string }[] = [
   { name: 'Silver', hex: '#bdc3c7' },
 ];
 
+export const TERRAIN_SHAPE_LABELS: Record<Terrain['shape'], string> = {
+  rect: 'rectangle',
+  circle: 'circle',
+  forest: 'forest',
+  dwarfMine: 'dwarf mine',
+};
+
 export const TERRAIN_COLORS: { name: string; hex: string }[] = [
   { name: 'Olive Green', hex: '#5d6b3a' },
   { name: 'Dark Green', hex: '#3a4d2c' },
