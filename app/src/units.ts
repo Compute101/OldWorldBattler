@@ -52,6 +52,7 @@ export const TERRAIN_SHAPE_LABELS: Record<Terrain['shape'], string> = {
   rect: 'rectangle',
   circle: 'circle',
   forest: 'forest',
+  pillars: 'stone pillars',
   dwarfMine: 'dwarf mine',
 };
 

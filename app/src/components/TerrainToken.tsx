@@ -72,7 +72,8 @@ export default function TerrainToken({ terrain, selected, onSelect, onMove, onRo
     (e.target as Element).releasePointerCapture(e.pointerId);
   }
 
-  const effectiveDepthIn = terrain.shape === 'dwarfMine' ? terrain.widthIn : terrain.depthIn || terrain.widthIn;
+  const effectiveDepthIn =
+    terrain.shape === 'dwarfMine' || terrain.shape === 'pillars' ? terrain.widthIn : terrain.depthIn || terrain.widthIn;
   const handleSize = Math.max(0.25, Math.min(terrain.widthIn, effectiveDepthIn) * 0.12);
 
   return (
