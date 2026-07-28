@@ -45,8 +45,8 @@ export default function TerrainShape({ terrain, selected = false, showLabel = tr
         />
         {pillarAngles.map((angle, i) => {
           const rad = (angle * Math.PI) / 180;
-          const dist = rx * 0.42;
-          const pillarR = rx * 0.34;
+          const dist = rx * 0.5;
+          const pillarR = rx * 0.24;
           return (
             <circle
               key={i}
