@@ -100,7 +100,8 @@ export default function MapView({ board, campaignName, battleName, onExit }: Pro
     terrainItems.push({
       label: t.name,
       color: t.color,
-      shape: t.shape === 'circle' || t.shape === 'pillars' ? 'circle' : 'rect',
+      shape:
+        t.shape === 'circle' || t.shape === 'pillars' || t.shape === 'dwarfMine' ? 'circle' : 'rect',
     });
   }
 
