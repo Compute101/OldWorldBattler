@@ -1,6 +1,15 @@
 import { useState } from 'react';
 import type { BoardState, ColorScheme, DeploymentZones, IconType, Selection, Terrain, Unit } from '../types';
-import { BOARD_PRESETS, COLOR_SCHEMES, FACTION_COLORS, ICON_GROUPS, TERRAIN_COLORS, isMarchingColumn, remainingMoveIn } from '../units';
+import {
+  BOARD_PRESETS,
+  COLOR_SCHEMES,
+  FACTION_COLORS,
+  ICON_GROUPS,
+  TERRAIN_COLORS,
+  TERRAIN_SHAPE_LABELS,
+  isMarchingColumn,
+  remainingMoveIn,
+} from '../units';
 import Credits from './Credits';
 import NumberField from './NumberField';
 
@@ -315,7 +324,7 @@ export default function Sidebar({
               onClick={() => onSelect({ type: 'terrain', id: t.id })}
             >
               <span className="swatch" style={{ background: t.color }} />
-              {t.name} ({t.shape})
+              {t.name} ({TERRAIN_SHAPE_LABELS[t.shape]})
             </li>
           ))}
         </ul>
@@ -555,6 +564,7 @@ export default function Sidebar({
               <option value="rect">Rectangle</option>
               <option value="circle">Circle</option>
               <option value="forest">Forest (trees)</option>
+              <option value="dwarfMine">Dwarf Mine</option>
             </select>
           </label>
           <label>
@@ -572,7 +582,7 @@ export default function Sidebar({
           </label>
           <div className="row">
             <label>
-              {selectedTerrain.shape === 'circle' ? 'Diameter (in)' : 'Width (in)'}
+              {selectedTerrain.shape === 'circle' || selectedTerrain.shape === 'dwarfMine' ? 'Diameter (in)' : 'Width (in)'}
               <NumberField
                 value={selectedTerrain.widthIn}
                 step={0.5}
@@ -580,7 +590,7 @@ export default function Sidebar({
                 onChange={(n) => onUpdateTerrain(selectedTerrain.id, { widthIn: n })}
               />
             </label>
-            {selectedTerrain.shape !== 'circle' && (
+            {selectedTerrain.shape !== 'circle' && selectedTerrain.shape !== 'dwarfMine' && (
               <label>
                 Depth (in)
                 <NumberField
